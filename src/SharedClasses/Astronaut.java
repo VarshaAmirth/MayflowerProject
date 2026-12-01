@@ -28,7 +28,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 6; i++) {
             walkR[i] = "src/imgs/AstronautFrames/AWalk/AWalk" + (i) + ".png";
         }
-        walk = new Animation(10, walkR);
+        walk = new Animation(100, walkR);
         walk.scale(100, 87);
         walk.setBounds(0, 8, 88, 76);
         setWalkRightAnimation(walk);
@@ -37,7 +37,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 6; i++) {
             left[i] = "src/imgs/AstronautFrames/AWalk/AWalk" + (i) + ".png";
         }
-        leftwalk = new Animation(50, left);
+        leftwalk = new Animation(100, left);
         leftwalk.scale(100, 87);
         leftwalk.mirrorHorizontally();
         leftwalk.setBounds(12, 8, 88, 76);

@@ -23,7 +23,7 @@ public class MyWorld extends World {
         upAvail = true;
         downAvail = true;
 
-        addObject(astronaut, 400, 700);
+        //addObject(astronaut, 400, 700);
 
         Mayflower.showBounds(true);
         createTiles();
@@ -53,10 +53,6 @@ public class MyWorld extends World {
                 tiles[i][j] = " ";
             }
         }
-        for (int r = 0; r < tiles[0].length; r++) {
-            tiles[5][r] = "ground";
-        }
-
     }
 
     public void buildWorld() {
@@ -89,6 +85,12 @@ public class MyWorld extends World {
         astronaut = a;
     }
 
+    //helper class for section
+    public void addFloor() {
+        for (int r = 0; r < 8; r++) {
+            tiles[5][r] = "ground";
+        }
+    }
     public void act() {
     }
 

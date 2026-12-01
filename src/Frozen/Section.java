@@ -40,6 +40,7 @@ public class Section extends MyWorld
 
         Mayflower.showBounds(true);
         createTiles();
+        addFloor();
         buildWorld();
     }
     //constructor used every other time
@@ -54,6 +55,7 @@ public class Section extends MyWorld
     public Section(int s) {
         setBackground("src/imgs/img/BG/BG.png");
         tiles = new String[6][8];
+        createTiles();
 
         if (s == 1) 
         {
@@ -68,7 +70,8 @@ public class Section extends MyWorld
             uWorld = 0;
             dWorld = 0;
 
-            tiles[4][(int) Math.random() * 8] = "ssp";
+            //tiles[4][(int) Math.random() * 8] = "ssp";
+            addFloor();
     
         } 
         else if (s == 2) 
@@ -83,6 +86,9 @@ public class Section extends MyWorld
             rWorld = 0;
             uWorld = 3;
             dWorld = 0;
+
+            addFloor();
+
         } 
         else if (s == 3) 
         {
@@ -113,6 +119,8 @@ public class Section extends MyWorld
             rWorld = 0;
             uWorld = 0;
             dWorld = 0;
+
+            addFloor();
         }
         else if (s == 5) 
         {
@@ -127,6 +135,8 @@ public class Section extends MyWorld
             rWorld = 4;
             uWorld = 0;
             dWorld = 0;
+
+            addFloor();
         }
         else if (s == 6) 
         {
@@ -141,6 +151,8 @@ public class Section extends MyWorld
             lWorld = 0;
             uWorld = 0;
             dWorld = 0;
+
+            addFloor();
         }
         else if (s == 0)
         {
@@ -153,10 +165,11 @@ public class Section extends MyWorld
             rWorld = 1;
             uWorld = 0;
             dWorld = 0;
+
+            addFloor();
         }
         
         Mayflower.showBounds(true);
-        createTiles();
         buildWorld();
     }
 
@@ -197,6 +210,8 @@ public class Section extends MyWorld
     public Astronaut getAstronaut() {
         return astronaut;
     }
+    
+    //helper classes are inside of MyWorld at the bottom
 
     public void act() {
     }

@@ -162,6 +162,20 @@ public class MovableAnimatedActor extends AnimatedActor {
             Mayflower.setWorld(nextWorld);
             setLocation(799-w, y);
         }
+        if (y <= 0 && world.isUpAvailable()) {
+            next = world.getUp();
+            Section nextWorld = new Section(next);
+            nextWorld.addObject(this, x, 599-h);
+            Mayflower.setWorld(nextWorld);
+            setLocation(x, 599-h);
+        }
+        else if (y+h >= 599 && world.isDownAvailable()) {
+            next = world.getDown();
+            Section nextWorld = new Section(next);
+            nextWorld.addObject(this, x, 1);
+            Mayflower.setWorld(nextWorld);
+            setLocation(x, 1);
+        }
 
         // change each animation
         if (isJumping()) {
