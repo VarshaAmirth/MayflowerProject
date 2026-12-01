@@ -21,9 +21,16 @@ public class MovableAnimatedActor extends AnimatedActor {
     private Animation jumpFallingLeft;
     private boolean fallFromJump;
 
+    private int jumpsUsed;
+    private int maxJumps;
+    private boolean jumpKeyWasDown;
+
     public MovableAnimatedActor() {
         direction = "right";
         fallFromJump = false;
+        jumpsUsed = 0;
+        maxJumps = 2;
+        jumpKeyWasDown = false;
     }
 
     public void act() {
@@ -63,18 +70,32 @@ public class MovableAnimatedActor extends AnimatedActor {
 
         }
 
-        // seperate if statement because can move horizonatally and jump at the same
-        // time
-        if (Mayflower.isKeyDown(Keyboard.KEY_SPACE)) {
-            jump();
-        }
+        // // seperate if statement because can move horizonatally and jump at the same
+        // // time
+        // if (Mayflower.isKeyDown(Keyboard.KEY_SPACE)) {
+        // jump();
+        // }
 
         // check if the fall is a result from a jump
         boolean falling = isFalling();
+        boolean onGround = !falling || getY() + h >= 600;
+        if (onGround && !isJumping()) {
+            jumpsUsed = 0;
+            fallFromJump = false;
+        } else if (falling && !isJumping() && jumpsUsed == 0) {
+            jumpsUsed = 1;
+
+        }
+
+        boolean jumpKeyDown = Mayflower.isKeyDown(Keyboard.KEY_SPACE);
+        if (jumpKeyDown && !jumpKeyWasDown && !isJumping() && jumpsUsed < maxJumps) {
+            jump();
+            jumpsUsed++;
+        }
+        jumpKeyWasDown = jumpKeyDown;
+
         if (isJumping()) {
             fallFromJump = true;
-        } else if (!falling || getY() + h >= 600) {
-            fallFromJump = false;
         }
 
         if (falling && !isJumping()) {
@@ -92,6 +113,28 @@ public class MovableAnimatedActor extends AnimatedActor {
                 }
             }
         }
+
+        // if (isJumping()) {
+        // fallFromJump = true;
+        // } else if (!falling || getY() + h >= 600) {
+        // fallFromJump = false;
+        // }
+
+        // if (falling && !isJumping()) {
+        // if (fallFromJump) {
+        // if (direction.equals("left")) {
+        // newAction = "jumpFallingLeft";
+        // } else {
+        // newAction = "jumpFallingRight";
+        // }
+        // } else {
+        // if (direction.equals("left")) {
+        // newAction = "fallingLeft";
+        // } else {
+        // newAction = "fallingRight";
+        // }
+        // }
+        // }
 
         // actually codes the animaion + if on edge, stops from moving
         int xright = getX() + w;
@@ -135,7 +178,7 @@ public class MovableAnimatedActor extends AnimatedActor {
                 newAction = "jumpRight";
             }
         }
-        if (!newAction.equals(currentAction) && (newAction != null)) {
+        if (newAction != null && !newAction.equals(currentAction)) {
             if (newAction.equals("idle")) {
                 setAnimation(idle);
             }
