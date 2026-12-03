@@ -1,5 +1,5 @@
 package MayflowerReferenced;
-import SharedClasses.floor;
+import SharedClasses.Floor;
 import mayflower.*;
 
 public class GravityActor extends Actor
@@ -45,7 +45,13 @@ public class GravityActor extends Actor
         }
     }
     public boolean isBlocked(){
-        return isTouching(floor.class);
+        return isTouching(Floor.class);
+    }
+    public void changeJumpSpeed(int newSpeed){
+        jumpSpeed = newSpeed;
+    }
+    public void changeJumpDuration(int newDuration){
+        jumpDuration = newDuration;
     }
     public void jump(){
         if (!isJumping()){
@@ -57,7 +63,7 @@ public class GravityActor extends Actor
         boolean ret;
         // move the actor down and see if it touches a block
         setLocation(getX(), getY() + 1);
-        ret = isTouching(floor.class);
+        ret = isTouching(Floor.class);
         setLocation(getX(), getY() - 1);
         return !ret;
     }

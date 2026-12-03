@@ -1,6 +1,5 @@
 package MayflowerReferenced;
 import mayflower.*;
-//all varshas work i have no clue
 public class Animation
 {
     // instance variables - replace the example below with your own
@@ -8,6 +7,9 @@ public class Animation
     private int framerate;
     private int currentFrame;
 
+    /**
+     * Constructor for objects of class Animation
+     */
     public Animation(int frameRate, String[] fileNames)
     {
         // initialise instance variables
@@ -20,6 +22,12 @@ public class Animation
         
     }
 
+    /**
+     * An example of a method - replace this comment with your own
+     *
+     * @param  y  a sample parameter for a method
+     * @return    the sum of x and y
+     */
     public int getFrameRate()
     {
         return framerate;

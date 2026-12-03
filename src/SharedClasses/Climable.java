@@ -1,19 +1,15 @@
+//BEHAVIOR IS STILL NOT FINISHED
+
 package SharedClasses;
 import Enums.World;
+import MayflowerReferenced.MyWorld;
 import mayflower.*;
 
-public class climable extends MayflowerReferenced.MovableAnimatedActor {
-    private MayflowerImage climableImage;
-    private MayflowerReferenced.Animation climableL;
-    private MayflowerReferenced.Animation climableR;
-
-    public climable() {
-       //set a value to climableImage
-        if (MayflowerReferenced.currentWorld == World.JUNGLE) {
-
-        }
+public class Climable extends Actor {
+    
+    public Climable(Enums.World currentWorld, Enums.SectionEnum currentSection) {
+        setImage("imgs/img/features/" + currentWorld + "/Section" + currentSection + "/Climable.png");
     }
-    public void act() {super.act();}
-
+    public void act(){}
 }
 

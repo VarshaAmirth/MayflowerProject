@@ -1,7 +1,5 @@
 package MayflowerReferenced;
 import mayflower.*;
-//all varshas work i have no clue
-
 public class AnimatedActor extends GravityActor
 {
     // instance variables - replace the example below with your own

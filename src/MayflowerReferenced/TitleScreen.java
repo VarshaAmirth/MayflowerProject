@@ -1,6 +1,7 @@
 package MayflowerReferenced;
 import mayflower.*;
 
+
 public class TitleScreen extends Actor {
 
     public TitleScreen() {
@@ -9,10 +10,22 @@ public class TitleScreen extends Actor {
         setImage(title);
     }
     public void act() {
+        //issue here
+            //section extends world, world initializes title
+            
         if (Mayflower.mouseClicked(this)) {
             MyWorld.currentWorld = Enums.World.FROZEN;
-            getWorld().removeObject(this);
-            MyWorld.createObjects();
+            SharedClasses.Section firstSection = new SharedClasses.Section(0);
+
+            
+            //this part works
+            SharedClasses.Astronaut astronaut = new SharedClasses.Astronaut();
+            firstSection.addObject(astronaut, 400, 300);
+            firstSection.updateAstronaut(astronaut);
+            firstSection.createObjects();
+            Mayflower.setWorld(firstSection);
+
+
         }
     }
 }
