@@ -70,12 +70,6 @@ public class MovableAnimatedActor extends AnimatedActor {
 
         }
 
-        // // seperate if statement because can move horizonatally and jump at the same
-        // // time
-        // if (Mayflower.isKeyDown(Keyboard.KEY_SPACE)) {
-        // jump();
-        // }
-
         // check if the fall is a result from a jump
         boolean falling = isFalling();
         boolean onGround = !falling || getY() + h >= 600;
@@ -114,29 +108,7 @@ public class MovableAnimatedActor extends AnimatedActor {
             }
         }
 
-        // if (isJumping()) {
-        // fallFromJump = true;
-        // } else if (!falling || getY() + h >= 600) {
-        // fallFromJump = false;
-        // }
-
-        // if (falling && !isJumping()) {
-        // if (fallFromJump) {
-        // if (direction.equals("left")) {
-        // newAction = "jumpFallingLeft";
-        // } else {
-        // newAction = "jumpFallingRight";
-        // }
-        // } else {
-        // if (direction.equals("left")) {
-        // newAction = "fallingLeft";
-        // } else {
-        // newAction = "fallingRight";
-        // }
-        // }
-        // }
-
-        // actually codes the animaion + if on edge, stops from moving
+        // actually codes the animation + if on edge, stops from moving
         int xright = getX() + w;
         int ydown = getY() + h;
         if (xright >= 800) {
