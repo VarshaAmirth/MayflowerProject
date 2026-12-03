@@ -1,4 +1,5 @@
 package MayflowerReferenced;
+
 import mayflower.*;
 
 public class MovableAnimatedActor extends AnimatedActor {
@@ -12,15 +13,22 @@ public class MovableAnimatedActor extends AnimatedActor {
     private Animation fallingLeft;
     private Animation jumpRight;
     private Animation jumpLeft;
-    //private Animation jumpFallingRight;
-    //private Animation jumpFallingLeft;
+    private Animation jumpFallingRight;
+    private Animation jumpFallingLeft;
     private boolean fallFromJump;
 
-    //Anika changes for frames down at ~140
+    private int jumpsUsed;
+    private int maxJumps;
+    private boolean jumpKeyWasDown;
+
+    // Anika changes for frames down at ~140
 
     public MovableAnimatedActor() {
         direction = "right";
         fallFromJump = false;
+        jumpsUsed = 0;
+        maxJumps = 2;
+        jumpKeyWasDown = false;
 
     }
 
@@ -61,14 +69,24 @@ public class MovableAnimatedActor extends AnimatedActor {
 
         }
 
-        // seperate if statement because can move horizonatally and jump at the same
-        // time
-        if (Mayflower.isKeyDown(Keyboard.KEY_SPACE) || Mayflower.isKeyDown(Keyboard.KEY_UP)) {
-            jump();
-        }
-
         // check if the fall is a result from a jump
         boolean falling = isFalling();
+        boolean onGround = !falling || getY() + h >= 600;
+        if (onGround && !isJumping()) {
+            jumpsUsed = 0;
+            fallFromJump = false;
+        } else if (falling && !isJumping() && jumpsUsed == 0) {
+            jumpsUsed = 1;
+
+        }
+
+        boolean jumpKeyDown = Mayflower.isKeyDown(Keyboard.KEY_SPACE);
+        if (jumpKeyDown && !jumpKeyWasDown && !isJumping() && jumpsUsed < maxJumps) {
+            jump();
+            jumpsUsed++;
+        }
+        jumpKeyWasDown = jumpKeyDown;
+
         if (isJumping()) {
             fallFromJump = true;
         } else if (!falling || getY() + h >= 600) {
@@ -94,60 +112,49 @@ public class MovableAnimatedActor extends AnimatedActor {
         // actually codes the animaion + if on edge, stops from moving
         int xright = getX() + w;
         int ydown = getY() + h;
+
         SharedClasses.Section world = getWorld() instanceof SharedClasses.Section
                 ? (SharedClasses.Section) getWorld()
                 : null;
         int next = 0;
 
-        //if it is at the left edge and a border
-        if (xright >= 800 && !world.isRightAvailable()) 
-        {
+        // if it is at the left edge and a border
+        if (xright >= 800 && !world.isRightAvailable()) {
             setLocation(x - 1, y);
-        } 
-        else if (ydown >= 600) 
-        {
+        } else if (ydown >= 600) {
             setLocation(x, y - 1);
-            if (Mayflower.isKeyDown(Keyboard.KEY_RIGHT)) 
-            {
+            if (Mayflower.isKeyDown(Keyboard.KEY_RIGHT)) {
                 setLocation(x + 1, y - 1);
                 if (isBlocked()) {
                     setLocation(x, y);
                 }
                 newAction = "walkRight";
                 direction = "right";
-            } 
-            else if (Mayflower.isKeyDown(Keyboard.KEY_LEFT)) 
-            {
+            } else if (Mayflower.isKeyDown(Keyboard.KEY_LEFT)) {
                 setLocation(x - 1, y - 1);
                 if (isBlocked()) {
                     setLocation(x, y);
                 }
                 newAction = "walkLeft";
                 direction = "left";
-            } 
-            else 
-            {
+            } else {
                 newAction = "idle";
                 if (direction != null && direction.equals("left")) {
                     newAction = "idleLeft";
                 }
             }
-        } 
-        else if (x <= 0 && !world.isLeftAvailable()) 
-        {
+        } else if (x <= 0 && !world.isLeftAvailable()) {
             setLocation(x + 1, y);
-        } 
-        else if (y < 0) 
-        {
+        } else if (y < 0) {
             setLocation(x, y + 1);
         }
-        //right edge but available
+        // right edge but available
         else if (xright >= 800 && world.isRightAvailable()) {
-            //gets the number for the panel next to it
-            //makes a new section based off of that number
-            //re adds the astronaut to that world
-            //changes the world to the next one
-            //sets location?? probably redundant
+            // gets the number for the panel next to it
+            // makes a new section based off of that number
+            // re adds the astronaut to that world
+            // changes the world to the next one
+            // sets location?? probably redundant
 
             next = world.getRight();
             SharedClasses.Section nextWorld = new SharedClasses.Section(next);
@@ -158,18 +165,17 @@ public class MovableAnimatedActor extends AnimatedActor {
         } else if (x <= 0 && world.isLeftAvailable()) {
             next = world.getLeft();
             SharedClasses.Section nextWorld = new SharedClasses.Section(next);
-            nextWorld.addObject(this, 799-w, y);
+            nextWorld.addObject(this, 799 - w, y);
             Mayflower.setWorld(nextWorld);
-            setLocation(799-w, y);
+            setLocation(799 - w, y);
         }
         if (y <= 0 && world.isUpAvailable()) {
             next = world.getUp();
             SharedClasses.Section nextWorld = new SharedClasses.Section(next);
-            nextWorld.addObject(this, x, 599-h);
+            nextWorld.addObject(this, x, 599 - h);
             Mayflower.setWorld(nextWorld);
-            setLocation(x, 599-h);
-        }
-        else if (y+h >= 599 && world.isDownAvailable()) {
+            setLocation(x, 599 - h);
+        } else if (y + h >= 599 && world.isDownAvailable()) {
             next = world.getDown();
             SharedClasses.Section nextWorld = new SharedClasses.Section(next);
             nextWorld.addObject(this, x, 1);
@@ -255,6 +261,14 @@ public class MovableAnimatedActor extends AnimatedActor {
 
     public void setJumpingLeftAnimation(Animation ani) {
         jumpLeft = ani;
+    }
+
+    public void setJumpFallingRightAnimation(Animation ani) {
+        jumpFallingRight = ani;
+    }
+
+    public void setJumpFallingLeftAnimation(Animation ani) {
+        jumpFallingLeft = ani;
     }
 
 }

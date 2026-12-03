@@ -1,4 +1,5 @@
 package SharedClasses;
+
 import mayflower.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
