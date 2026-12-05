@@ -251,7 +251,7 @@ public class Section extends MyWorld {
 
     public void startIntro(Astronaut a) {
         astronaut = a; // held back; added when the dialogue ends
-        lines = new Dialogue[] { Dialogue.FIRST }; // add more intro lines here
+        lines = new Dialogue[] { Dialogue.FIRST, Dialogue.CRASH }; // add more intro lines here
         lineIndex = 0;
         clickDelay = 15;
         box = new Textbox();
