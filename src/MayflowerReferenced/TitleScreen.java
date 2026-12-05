@@ -1,30 +1,30 @@
 package MayflowerReferenced;
-import mayflower.*;
 
+import mayflower.*;
 
 public class TitleScreen extends Actor {
 
     public TitleScreen() {
         MayflowerImage title = new MayflowerImage("imgs/img/BG/BG.png");
-        title.scale(800,600);
+        title.scale(800, 600);
         setImage(title);
     }
+
     public void act() {
-        //issue here
-            //section extends world, world initializes title
-            
+        // issue here
+        // section extends world, world initializes title
+
         if (Mayflower.mouseClicked(this)) {
             MyWorld.currentWorld = Enums.World.FROZEN;
             SharedClasses.Section firstSection = new SharedClasses.Section(0);
 
-            
-            //this part works
+            // this part works
             SharedClasses.Astronaut astronaut = new SharedClasses.Astronaut();
-            firstSection.addObject(astronaut, 400, 300);
-            firstSection.updateAstronaut(astronaut);
+            firstSection.startIntro(astronaut); // replaces addObject(...) and updateAstronaut(...)
             firstSection.createObjects();
             Mayflower.setWorld(firstSection);
-
+            firstSection.createObjects();
+            Mayflower.setWorld(firstSection);
 
         }
     }
