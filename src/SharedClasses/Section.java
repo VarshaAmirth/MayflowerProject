@@ -4,6 +4,8 @@ import MayflowerReferenced.MyWorld;
 import Enums.SectionEnum;
 import SharedClasses.Astronaut;
 import mayflower.Mayflower;
+import mayflower.MayflowerImage;
+
 import java.util.concurrent.ThreadLocalRandom;
 import Enums.Dialogue;
 import Enums.GameState;
@@ -80,6 +82,13 @@ public class Section extends MyWorld {
         setBackground(generic);
         tiles = new String[6][8];
         createTiles();
+
+        if (currentWorld == Enums.World.JUNGLE) {
+            setUpJungle(s);
+            Mayflower.showBounds(true);
+            buildWorld();
+            return;
+        }
 
         if (s == 1) {
             currentSection = SectionEnum.ONE;
@@ -366,5 +375,46 @@ public class Section extends MyWorld {
                 }
             }
         }
+        addObject(new HealthDisplay(), 10, 10);
+    }
+
+    private void setUpJungle(int s) {
+        MayflowerImage bg = new MayflowerImage("imgs/img/BG/jungle.png");
+        bg.scale(800, 600);
+        setBackground(bg);
+
+        if (s == 0) {
+            currentSection = SectionEnum.ZERO;
+            leftAvail = false;
+            rightAvail = true;
+            upAvail = false;
+            downAvail = false;
+            lWorld = 0;
+            rWorld = 1;
+            uWorld = 0;
+            dWorld = 0;
+            addFloor();
+        } else if (s == 1) {
+            currentSection = SectionEnum.ONE;
+            leftAvail = true;
+            rightAvail = true;
+            upAvail = false;
+            downAvail = false;
+            lWorld = 0;
+            rWorld = 2;
+            uWorld = 0;
+            dWorld = 0;
+            addFloor();
+
+            tiles[4][2] = "ground";
+            tiles[3][4] = "ground";
+            tiles[3][5] = "ground";
+            tiles[2][7] = "ground";
+
+            for (int r = 1; r < 5; r++) {
+                tiles[r][6] = "climbable";
+            }
+        }
+
     }
 }

@@ -15,7 +15,7 @@ public class TitleScreen extends Actor {
         // section extends world, world initializes title
 
         if (Mayflower.mouseClicked(this)) {
-            MyWorld.currentWorld = Enums.World.FROZEN;
+            MyWorld.currentWorld = Enums.World.JUNGLE;
             SharedClasses.Section firstSection = new SharedClasses.Section(0);
 
             // this part works
