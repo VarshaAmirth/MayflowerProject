@@ -71,7 +71,26 @@ public class MovableAnimatedActor extends AnimatedActor {
 
         // check if the fall is a result from a jump
         boolean falling = isFalling();
+
+        // climbing: hold C while touching a climbable tile
+        boolean climbing = Mayflower.isKeyDown(Keyboard.KEY_W) && isTouchingClimbable() && !isJumping();
+        setClimbing(climbing);
+        if (climbing) {
+            int climbSpeed = 2;
+            setLocation(getX(), getY() - climbSpeed);
+            if (isBlocked()) {
+                setLocation(getX(), getY() + climbSpeed);
+            }
+            falling = false;
+            if (direction.equals("left")) {
+                newAction = "walkLeft";
+            } else {
+                newAction = "walkRight";
+            }
+        }
+
         boolean onGround = !falling || getY() + h >= 600;
+
         if (onGround && !isJumping()) {
             jumpsUsed = 0;
             fallFromJump = false;

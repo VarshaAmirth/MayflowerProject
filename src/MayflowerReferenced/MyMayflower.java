@@ -13,7 +13,7 @@ public class MyMayflower extends Mayflower
     public void init()
     {
         //Change this to true to run this program in fullscreen mode
-        Mayflower.setFullScreen(false);
+        Mayflower.setFullScreen(true);
         World w =  new MyWorld();
         Mayflower.setWorld(w);
     }

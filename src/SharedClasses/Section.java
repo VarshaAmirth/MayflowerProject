@@ -7,6 +7,9 @@ import mayflower.Mayflower;
 import mayflower.MayflowerImage;
 
 import java.util.concurrent.ThreadLocalRandom;
+
+import org.w3c.dom.Text;
+
 import Enums.Dialogue;
 import Enums.GameState;
 
@@ -104,8 +107,6 @@ public class Section extends MyWorld {
             dWorld = 0;
 
             addFloor();
-            addSpacePieces(s);
-
         } else if (s == 2) {
             currentSection = SectionEnum.TWO;
             // mountain wall + parkour
@@ -136,7 +137,6 @@ public class Section extends MyWorld {
             uWorld = 0;
             dWorld = 2;
 
-            addSpacePieces(s);
 
         } else if (s == 4) {
             currentSection = SectionEnum.FOUR;
@@ -153,7 +153,6 @@ public class Section extends MyWorld {
             dWorld = 0;
 
             addFloor();
-            addSpacePieces(s);
         } else if (s == 5) {
             currentSection = SectionEnum.FIVE;
             // spike floor, parkour, random space ship piece, placed piece, cave background
@@ -169,7 +168,6 @@ public class Section extends MyWorld {
             dWorld = 0;
 
             addFloor();
-            addSpacePieces(s);
         } else if (s == 6) {
             currentSection = SectionEnum.SIX;
             setBackground(generic6);
@@ -318,26 +316,6 @@ public class Section extends MyWorld {
         }
     }
 
-    // addSpacePieces method
-    // lab5 code, just that it accounts for only one space piece per section.
-    private void addSpacePieces(int section) {
-        int count = 0;
-        while (count != 6) {
-            for (int row = 0; row < tiles.length; row++) {
-                for (int col = 0; col < tiles[row].length; col++) {
-                    int rand = (int) (Math.random() * (tiles[row].length + 1));
-                    if (rand < 3 && !tiles[row][col].equals("ground")
-                            && !tiles[row][col].equals("floor")
-                            && !tiles[row][col].equals("wall")
-                            && !tiles[row][col].equals("climbable")) {
-                        tiles[row][col] = "ssp";
-                        return;
-                    }
-                }
-            }
-        }
-    }
-
     private void addHarmsPlayer(int section) {
         for (int row = 0; row < tiles.length; row++) {
             for (int col = 0; col < tiles[row].length; col++) {
@@ -367,8 +345,7 @@ public class Section extends MyWorld {
                     addObject(new Climable(currentWorld, currentSection), col * 100, row * 100);
                 }
                 if (tiles[row][col].equals("ssp")) {
-                    // addObject(new SpacePieces(currentWorld, currentSection), col * 100, row *
-                    // 100);
+                    addObject(new SpacePieces(), col * 100, row * 100);
                 }
                 if (tiles[row][col].equals("harm")) {
                     addObject(new HarmsPlayer(currentWorld, currentSection), col * 100, row * 100);
@@ -393,7 +370,11 @@ public class Section extends MyWorld {
             rWorld = 1;
             uWorld = 0;
             dWorld = 0;
+            tiles[3][5] = "ssp";
+            tiles[4][3] = "ssp";
+            tiles[4][5] = "harm";
             addFloor();
+            
         } else if (s == 1) {
             currentSection = SectionEnum.ONE;
             leftAvail = true;
@@ -412,8 +393,14 @@ public class Section extends MyWorld {
             tiles[2][7] = "ground";
 
             for (int r = 1; r < 5; r++) {
-                tiles[r][6] = "climbable";
+                tiles[r][5] = "climbable";
+
             }
+            tiles[1][1] = "ssp";
+            tiles[0][4] = "ssp";
+            tiles[4][6] = "ssp";  
+            tiles[4][5] = "harm";          
+            
         }
 
     }
