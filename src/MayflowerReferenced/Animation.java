@@ -1,10 +1,4 @@
-
-/**
- * Write a description of class Animation here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
+package MayflowerReferenced;
 import mayflower.*;
 public class Animation
 {

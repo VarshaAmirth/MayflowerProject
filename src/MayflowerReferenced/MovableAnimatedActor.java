@@ -1,11 +1,7 @@
+package MayflowerReferenced;
+
 import mayflower.*;
 
-/**
- * Write a description of class MovableAnimatedActor here.
- *
- * @author (your name)
- * @version (a version number or a date)
- */
 public class MovableAnimatedActor extends AnimatedActor {
     private Animation walkRight;
     private Animation idle;
@@ -25,12 +21,15 @@ public class MovableAnimatedActor extends AnimatedActor {
     private int maxJumps;
     private boolean jumpKeyWasDown;
 
+    // Anika changes for frames down at ~140
+
     public MovableAnimatedActor() {
         direction = "right";
         fallFromJump = false;
         jumpsUsed = 0;
         maxJumps = 2;
         jumpKeyWasDown = false;
+
     }
 
     public void act() {
@@ -72,7 +71,26 @@ public class MovableAnimatedActor extends AnimatedActor {
 
         // check if the fall is a result from a jump
         boolean falling = isFalling();
+
+        // climbing: hold C while touching a climbable tile
+        boolean climbing = Mayflower.isKeyDown(Keyboard.KEY_UP) && isTouchingClimbable() && !isJumping();
+        setClimbing(climbing);
+        if (climbing) {
+            int climbSpeed = 2;
+            setLocation(getX(), getY() - climbSpeed);
+            if (isBlocked()) {
+                setLocation(getX(), getY() + climbSpeed);
+            }
+            falling = false;
+            if (direction.equals("left")) {
+                newAction = "walkLeft";
+            } else {
+                newAction = "walkRight";
+            }
+        }
+
         boolean onGround = !falling || getY() + h >= 600;
+
         if (onGround && !isJumping()) {
             jumpsUsed = 0;
             fallFromJump = false;
@@ -90,6 +108,8 @@ public class MovableAnimatedActor extends AnimatedActor {
 
         if (isJumping()) {
             fallFromJump = true;
+        } else if (!falling || getY() + h >= 600) {
+            fallFromJump = false;
         }
 
         if (falling && !isJumping()) {
@@ -108,10 +128,17 @@ public class MovableAnimatedActor extends AnimatedActor {
             }
         }
 
-        // actually codes the animation + if on edge, stops from moving
+        // actually codes the animaion + if on edge, stops from moving
         int xright = getX() + w;
         int ydown = getY() + h;
-        if (xright >= 800) {
+
+        SharedClasses.Section world = getWorld() instanceof SharedClasses.Section
+                ? (SharedClasses.Section) getWorld()
+                : null;
+        int next = 0;
+
+        // if it is at the left edge and a border
+        if (xright >= 800 && !world.isRightAvailable()) {
             setLocation(x - 1, y);
         } else if (ydown >= 600) {
             setLocation(x, y - 1);
@@ -134,12 +161,45 @@ public class MovableAnimatedActor extends AnimatedActor {
                 if (direction != null && direction.equals("left")) {
                     newAction = "idleLeft";
                 }
-
             }
-        } else if (x <= 0) {
+        } else if (x <= 0 && !world.isLeftAvailable()) {
             setLocation(x + 1, y);
         } else if (y < 0) {
             setLocation(x, y + 1);
+        }
+        // right edge but available
+        else if (xright >= 800 && world.isRightAvailable()) {
+            // gets the number for the panel next to it
+            // makes a new section based off of that number
+            // re adds the astronaut to that world
+            // changes the world to the next one
+            // sets location?? probably redundant
+
+            next = world.getRight();
+            SharedClasses.Section nextWorld = new SharedClasses.Section(next);
+            nextWorld.addObject(this, 1, y);
+            Mayflower.setWorld(nextWorld);
+            setLocation(1, y);
+
+        } else if (x <= 0 && world.isLeftAvailable()) {
+            next = world.getLeft();
+            SharedClasses.Section nextWorld = new SharedClasses.Section(next);
+            nextWorld.addObject(this, 799 - w, y);
+            Mayflower.setWorld(nextWorld);
+            setLocation(799 - w, y);
+        }
+        if (y <= 0 && world.isUpAvailable()) {
+            next = world.getUp();
+            SharedClasses.Section nextWorld = new SharedClasses.Section(next);
+            nextWorld.addObject(this, x, 599 - h);
+            Mayflower.setWorld(nextWorld);
+            setLocation(x, 599 - h);
+        } else if (y + h >= 599 && world.isDownAvailable()) {
+            next = world.getDown();
+            SharedClasses.Section nextWorld = new SharedClasses.Section(next);
+            nextWorld.addObject(this, x, 1);
+            Mayflower.setWorld(nextWorld);
+            setLocation(x, 1);
         }
 
         // change each animation
@@ -150,7 +210,7 @@ public class MovableAnimatedActor extends AnimatedActor {
                 newAction = "jumpRight";
             }
         }
-        if (newAction != null && !newAction.equals(currentAction)) {
+        if (!newAction.equals(currentAction) && (newAction != null)) {
             if (newAction.equals("idle")) {
                 setAnimation(idle);
             }

@@ -1,3 +1,4 @@
+package MayflowerReferenced;
 import mayflower.*;
 public class AnimatedActor extends GravityActor
 {

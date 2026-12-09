@@ -1,20 +1,22 @@
+package SharedClasses;
+
 import mayflower.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-public class Astronaut extends MovableAnimatedActor {
-    private Animation walk;
-    private Animation idle;
-    private Animation leftwalk;
-    private Animation idleL;
-    private Animation fallingR;
-    private Animation fallingL;
-    private Animation jumpingR;
-    private Animation jumpingL;
-    private Animation jumpFallingR;
-    private Animation jumpFallingL;
+public class Astronaut extends MayflowerReferenced.MovableAnimatedActor {
+    private MayflowerReferenced.Animation walk;
+    private MayflowerReferenced.Animation idle;
+    private MayflowerReferenced.Animation leftwalk;
+    private MayflowerReferenced.Animation idleL;
+    private MayflowerReferenced.Animation fallingR;
+    private MayflowerReferenced.Animation fallingL;
+    private MayflowerReferenced.Animation jumpingR;
+    private MayflowerReferenced.Animation jumpingL;
+    private MayflowerReferenced.Animation jumpFallingR;
+    private MayflowerReferenced.Animation jumpFallingL;
 
     public Astronaut() {
 
@@ -22,7 +24,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 6; i++) {
             walkR[i] = "imgs/AstronautFrames/AWalk/AWalk" + (i) + ".png";
         }
-        walk = new Animation(10, walkR);
+        walk = new MayflowerReferenced.Animation(10, walkR);
         walk.scale(100, 87);
         walk.setBounds(0, 8, 88, 76);
         setWalkRightAnimation(walk);
@@ -31,7 +33,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 6; i++) {
             left[i] = "imgs/AstronautFrames/AWalk/AWalk" + (i) + ".png";
         }
-        leftwalk = new Animation(50, left);
+        leftwalk = new MayflowerReferenced.Animation(50, left);
         leftwalk.scale(100, 87);
         leftwalk.mirrorHorizontally();
         leftwalk.setBounds(12, 8, 88, 76);
@@ -41,7 +43,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 4; i++) {
             ide[i] = "imgs/AstronautFrames/AIdle/AIdle" + (i) + ".png";
         }
-        idle = new Animation(50, ide);
+        idle = new MayflowerReferenced.Animation(50, ide);
         idle.scale(100, 87);
         idle.setBounds(0, 8, 88, 76);
         setIdleAnimation(idle);
@@ -50,7 +52,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 4; i++) {
             ideL[i] = "imgs/AstronautFrames/AIdle/AIdle" + (i) + ".png";
         }
-        idleL = new Animation(50, ideL);
+        idleL = new MayflowerReferenced.Animation(50, ideL);
         idleL.scale(100, 87);
         idleL.mirrorHorizontally();
         idleL.setBounds(12, 8, 88, 76);
@@ -60,7 +62,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 6; i++) {
             fallR[i] = "imgs/AstronautFrames/AFall/AFall" + (i) + ".png";
         }
-        fallingR = new Animation(50, fallR);
+        fallingR = new MayflowerReferenced.Animation(50, fallR);
         fallingR.scale(100, 87);
         fallingR.setBounds(0, 8, 88, 76);
         setFallingRightAnimation(fallingR);
@@ -69,7 +71,7 @@ public class Astronaut extends MovableAnimatedActor {
         for (int i = 0; i < 6; i++) {
             fallL[i] = "imgs/AstronautFrames/AFall/AFall" + (i) + ".png";
         }
-        fallingL = new Animation(50, fallL);
+        fallingL = new MayflowerReferenced.Animation(50, fallL);
         fallingL.scale(100, 87);
         fallingL.mirrorHorizontally();
         fallingL.setBounds(12, 8, 88, 76);
@@ -80,7 +82,7 @@ public class Astronaut extends MovableAnimatedActor {
             jumpR[i] = "imgs/AstronautFrames/AJump/AJump" + (i) + ".png";
 
         }
-        jumpingR = new Animation(50, jumpR);
+        jumpingR = new MayflowerReferenced.Animation(50, jumpR);
         jumpingR.scale(100, 87);
         jumpingR.setBounds(0, 8, 88, 76);
         setJumpingRightAnimation(jumpingR);
@@ -90,11 +92,12 @@ public class Astronaut extends MovableAnimatedActor {
             jumpL[i] = "imgs/AstronautFrames/AJump/AJump" + (i) + ".png";
 
         }
-        jumpingL = new Animation(50, jumpL);
+        jumpingL = new MayflowerReferenced.Animation(50, jumpL);
         jumpingL.scale(100, 87);
         jumpingL.mirrorHorizontally();
         jumpingL.setBounds(12, 8, 88, 76);
         setJumpingLeftAnimation(jumpingL);
+        setImage(idle.getNextFrame());
 
     }
 
